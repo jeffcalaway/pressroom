@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.11.0 — 2026-11-29
+
+- **FlyEnv support.** PressRoom now recognizes sites run with FlyEnv (formerly PhpWebStudy), whether FlyEnv serves them with Apache, Nginx, or Caddy. It uses the PHP version and php.ini FlyEnv runs the site with, and the database tools of the MySQL or MariaDB FlyEnv is running, so scans, updates, and database backups work as they do with Local and MAMP. **Find Projects…** can add every FlyEnv site at once.
+- **Find moved projects.** If you move or rename the folder your sites live in, the affected projects now say **Folder not found** instead of failing to connect, and the Projects page offers **Find Moved Projects…**: choose where your sites are now and PressRoom finds them all, in one step, keeping their settings, groups, and history. One project can also be pointed to its new folder from its Overview, its right-click menu, or its Settings.
+- **Select several projects.** Click **Select** on the Projects page (or ⌘-click a project) to pick several, then update, group, move, scan, or remove them together from the bar at the bottom. ⇧-click picks a range, a group's checkbox picks its projects, and ⌘A picks them all.
+- **Add Several… is now Find Projects….** Same sheet, clearer name.
+- **No false "couldn't run PHP" with FlyEnv.** FlyEnv's php.ini includes settings PHP 8.4 deprecates, so PHP printed two warnings each time it started, and PressRoom mistook them for PHP not working. They no longer get in the way.
+
 ## 1.10.2 — 2026-11-20
 
 - **Production's updates and debug log on WP Engine.** On some WP Engine sites, reading the other environment's updates failed with "Unable to determine the document root", and the Debug Log tab couldn't read the site's settings or WP Engine's error log. PressRoom now runs WP-CLI from the site's own folder, which WP Engine needs, so both work. Nothing needs to change in your `wp-cli.yml`.

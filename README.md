@@ -15,6 +15,8 @@ Everything happens on your Mac. There's no account, no subscription, and nothing
 - [What PressRoom does](#what-pressroom-does)
   - [Projects and scans](#projects-and-scans)
   - [Groups](#groups)
+  - [Selecting several projects](#selecting-several-projects)
+  - [When you move your projects folder](#when-you-move-your-projects-folder)
   - [Updates](#updates)
   - [Saved licenses](#saved-licenses)
   - [Applying updates safely](#applying-updates-safely)
@@ -54,7 +56,7 @@ You only need to do this once. After that, PressRoom opens normally and keeps it
 ### What you'll need
 
 - A Mac with **macOS 14 Sonoma** or later.
-- WordPress sites on your Mac, run with **[Local](https://localwp.com)**, **[MAMP](https://www.mamp.info)**, or your own PHP and MySQL.
+- WordPress sites on your Mac, run with **[Local](https://localwp.com)**, **[MAMP](https://www.mamp.info)**, **[FlyEnv](https://www.flyenv.com)**, or your own PHP and MySQL.
 - **[WP-CLI](https://wp-cli.org)**. Local already includes it. If your Mac doesn't have it, PressRoom installs the official copy for its own use when you add a project (no password needed, and nothing else on your Mac changes).
 - For the server features (Integrity, and comparing with staging or production): SSH access to your servers, and optionally a GitLab account.
 
@@ -70,7 +72,7 @@ The first time you open PressRoom, a short welcome introduces it: what it does, 
 To add a project:
 
 1. Click **Add Your First Project** at the end of the tour, or **Add Project** any time.
-2. Choose the folder of a WordPress site on your Mac. PressRoom recognizes Local, MAMP, and most other setups, and picks the PHP version your site actually uses.
+2. Choose the folder of a WordPress site on your Mac. PressRoom recognizes Local, MAMP, FlyEnv, and most other setups, and picks the PHP version your site actually uses.
 3. If your Mac doesn't have WP-CLI, PressRoom downloads it for you. Then it tests the connection: it checks PHP, WP-CLI, your WordPress files, and the database, without changing anything. If something's off, it tells you what and how to fix it (for example, "Local's database isn't running, so start the site in Local").
 4. Click **Add**. PressRoom scans the site and shows what's out of date.
 
@@ -82,7 +84,7 @@ Every project you add appears in **Projects**, and the sidebar takes you everywh
 
 ### Adding several sites at once
 
-Have a folder full of sites? Click **Add Several…** on the Projects page (or **File › Add Several Projects…**, ⇧⌘N) and choose **Sites in Local** or **Sites in a Folder…**, such as `~/Sites` or MAMP's `htdocs`. PressRoom finds every WordPress site there (looking two levels deep), detects each one's environment, and lists them with a switch each. Sites already in PressRoom are marked so they aren't added twice. Choose a **Group** to put them in, if you like, then click **Add**, and PressRoom scans each new project, a few at a time.
+Have a folder full of sites? Click **Find Projects…** on the Projects page (or **File › Find Projects…**, ⇧⌘N) and choose **Sites in Local**, **Sites in FlyEnv**, or **Sites in a Folder…**, such as `~/Sites` or MAMP's `htdocs`. PressRoom finds every WordPress site there (looking two levels deep), detects each one's environment, and lists them with a switch each. Sites already in PressRoom are marked so they aren't added twice. Choose a **Group** to put them in, if you like, then click **Add**, and PressRoom scans each new project, a few at a time.
 
 ## What PressRoom does
 
@@ -108,6 +110,20 @@ Keep related projects together, such as one client's sites, or a team's. Click *
 - Drag projects and groups into any order. Dragging switches **Sort by** to **Your order**; other orders sort the projects inside each group.
 - Click a group's color square to recolor it: one of the presets, any hex code (such as `#E0563B`), or a color from the color picker. Its menu renames it, scans its projects, or deletes it (its projects stay, in no group).
 - PressRoom remembers your groups, their order, and which are folded, even after you quit.
+
+### Selecting several projects
+
+Click **Select** on the Projects page (or ⌘-click a project) to pick several projects and act on them together. Click projects to check them, ⇧-click to pick everything in between, check a group's box to pick all its projects, or press ⌘A for all of them. The bar at the bottom then lets you:
+
+- **Update** just those projects, one at a time, with the usual safety net. The button shows how many of them have updates waiting.
+- Put them in a **New Group**, or **Move to Group** together (or take them out of their groups).
+- **Scan** them, or remove them from PressRoom (the trash button). Removing never touches their files.
+
+Click **Done** or press Esc to stop. Dragging a selected project moves all of them.
+
+### When you move your projects folder
+
+If a project's folder is no longer where PressRoom expects it (say you moved or renamed your Sites folder), the project shows **Folder not found** and the Projects page offers **Find Moved Projects…**. Choose the folder your sites are in now, and PressRoom finds each missing project there by its folder's name and shows where it is now and which environment runs it. Click **Update Projects** to move them all at once, keeping their settings, groups, and history. For just one project, use **Locate Folder…** on its Overview or in its right-click menu, or **Change…** beside its folder in **Settings**.
 
 Click a project to open it. **Overview** shows what's waiting and anything that needs you first, like a license to activate:
 
@@ -288,7 +304,7 @@ Prefer it hands-off? Turn on **Download updates automatically** in **Settings �
 
 **macOS says "PressRoom" Not Opened.** See the [first-launch steps](#install) above: **System Settings › Privacy & Security › Open Anyway**, near the bottom.
 
-**"WordPress couldn't connect to its database."** Your local site isn't running. Start it in Local or MAMP and try again. If this happens during an update run, the run pauses; click **Retry Update** once the site is running.
+**"WordPress couldn't connect to its database."** Your local site isn't running. Start it in Local, MAMP, or FlyEnv and try again. If this happens during an update run, the run pauses; click **Retry Update** once the site is running.
 
 **A scan says WP-CLI or PHP wasn't found.** Open the project's **Settings** tab, click **Detect Again**, or choose PHP and WP-CLI yourself. If WP-CLI is missing, PressRoom installs it there for you; if that download fails (for example, you're offline), click **Try Again**.
 
@@ -300,4 +316,4 @@ Prefer it hands-off? Turn on **Download updates automatically** in **Settings �
 
 ## License
 
-PressRoom is free to use, including professionally, under the [PressRoom Proprietary Freeware License](LICENSE.md). Third-party components are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). WordPress and the WordPress logo are trademarks of the WordPress Foundation. PressRoom is not affiliated with the WordPress Foundation, WP Engine, Local, MAMP, GitLab, or GitHub.
+PressRoom is free to use, including professionally, under the [PressRoom Proprietary Freeware License](LICENSE.md). Third-party components are listed in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt). WordPress and the WordPress logo are trademarks of the WordPress Foundation. PressRoom is not affiliated with the WordPress Foundation, WP Engine, Local, MAMP, FlyEnv, GitLab, or GitHub.
