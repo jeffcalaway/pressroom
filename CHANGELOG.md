@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.2 — 2026-12-11
+
+- **Never Update plugins no longer ask for a license.** When a plugin is set to **Never Update** on a project, PressRoom stops warning that it needs a license there, since it won't be updated. Its license state is still listed under **Licenses**.
+
 ## 2.3.1 — 2026-12-11
 
 - **PressRoom asks to update when it opens.** It checks for a new version as soon as it opens. If there is one, it asks whether to **Download and Restart**. With **Download updates automatically** on, it downloads the update first, then asks whether to **Restart Now** to start using it. Updates found by the later checks every few hours still only show the menu bar dot, so you aren't interrupted mid-work.
