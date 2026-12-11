@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0 — 2026-12-10
+
+- **Workflows.** Build your update routine once and run it on every site at the same time. Open **Workflows** in the sidebar and drag in **Relays**, each doing one job: check for updates, apply them, export the database, check pages, take before-and-after screenshots, clean up a server, create, merge, and delete branches, wait for a deploy pipeline, publish a release, wait for your approval, and send a notification. Conditions split a workflow into paths, Relay Groups save a few Relays to reuse anywhere, and every save is a version you can go back to.
+- **Templates that update and deploy.** Start from **Production Health Check**, or from **Update All Environments**, **Update Development**, **Update Staging**, or **Update Production**. They update WordPress and plugins locally on their own branch, let you pick which updates go in, then deploy each environment in turn, with a database backup, the pipeline watched, leftover files cleaned up, and after screenshots for you to approve before anything goes further.
+- **The Run Center.** Every Run, with whatever is waiting for you at the top. The **Batch Board** shows a Run on many sites at once: a row per site, a column per Relay, with progress you can watch. **Run Details** shows what each Relay found and its log, and when something needs you, the button is right there: Review, Choose Updates, Retry, or Skip. Pause, resume, change how many sites run at once mid-Run, and undo what a canceled Run changed.
+- **Notifications that keep up.** You hear when a Run needs you, even with PressRoom in front, when a Relay changes something others can see (a push, a merge, a release, a deploy), and how each Run went.
+- **Share workflows.** Export a workflow or a Relay Group as a file, or all of them at once, and import a teammate's: you see everything inside before it's saved. Files never include your projects or passwords.
+- **GitHub, too.** PressRoom recognizes GitHub repositories as well as GitLab ones. Sign in under **Settings › GitHub** and Wait for Pipeline follows GitHub Actions. Password-protected staging sites can be given a login, kept in your Keychain.
+- **A new look.** A new app icon (the classic one is still a choice in **Settings › Appearance**), and a calmer design throughout: one glowing card at the top of each page with what matters most, white surfaces, and color only where something needs you. The Overview starts with what needs you, Activity charts your week, the screenshot review, update reports, Integrity, and scan history are redrawn, and onboarding matches.
+- **Everything about a project, in the project.** Integrity, Compare, and Debug Log moved from the sidebar to each project's new **Environments** tab: your local site and each server, with buttons for each. Projects, Updates, Workflows, Licenses, Activity, and Settings are ⌘1 to ⌘6.
+- **Help where you are.** A **?** in the corner of each main screen plays that screen's part of the tour, and the tour now builds a workflow and runs it on every site.
+- **Readable WP Engine errors.** Fatal errors from WP Engine's log arrived as one long line. They now read as a headline, where it happened, and a numbered stack trace.
+- **Fixed:** a project's tabs sometimes couldn't be clicked from its Overview.
+
 ## 1.11.0 — 2026-11-29
 
 - **FlyEnv support.** PressRoom now recognizes sites run with FlyEnv (formerly PhpWebStudy), whether FlyEnv serves them with Apache, Nginx, or Caddy. It uses the PHP version and php.ini FlyEnv runs the site with, and the database tools of the MySQL or MariaDB FlyEnv is running, so scans, updates, and database backups work as they do with Local and MAMP. **Find Projects…** can add every FlyEnv site at once.
