@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.1.0 — 2026-12-11
+
+- **Runs that leave you alone.** A long update Run now stops only to pick updates, at each review, and before cleaning up Production. Approving a review also approves the steps its button names, so **Approve and Deploy to Staging** merges and deploys without asking again. Progress notices (deployed, verifying, pushes and merges) go quietly to Notification Center with no banner or sound; anything that needs you, a rejection, and the finish still show a banner.
+- **Notifications you can't miss.** New installs show PressRoom's notifications as Alerts, which stay on screen until you answer them. If macOS still shows them as Banners, **Settings › Notifications** says so, with a button to change it. The Dock icon bounces and its badge counts what's waiting for you, and a Run's toast stays longer and opens the Run when clicked.
+- **Reminders.** A step, review, or problem you haven't answered is notified again after 30 minutes, then less often. Change it or turn it off in **Settings › Notifications**.
+- **Workflow Runs in the menu bar.** The menu bar panel lists each Run that's working or waiting, with what it's doing and its progress. Click one to open it.
+- **Ask for Input.** A new Relay that pauses the Run on a question you write, such as "What should the commit message say?", answered with a line, a paragraph, or a pick from a list. Later Relays use the answer in a commit message, a command, or a Condition.
+- **Catch problems sooner, and back out.** The update templates load each environment's pages right after it's deployed, so a broken page stops the Run at once. Rejecting Development or Staging offers **Revert Merge**, which takes the updates back out of the branch. Rejecting Production offers **Roll Back Release**, which releases the previous version's files again so Production's pipeline deploys them. Each review's Approve button says what it starts.
+- **Databases upgraded after each deploy.** A new **Upgrade Database** step runs WordPress's database upgrade on each environment right after its deploy, so wp-admin doesn't stop at "Database Update Required" after a major WordPress update. It, and flushing permalinks, no longer stop to ask on Production.
+- **Release type is a choice.** The update templates ask for Patch, Minor, or Major with buttons, and a workflow's text variables can list their only allowed values.
+- **Logins for password-protected sites.** Save the username and password a site asks for in the browser's popup with **Add Login** on the project's **Environments** tab, for the local site and each server. Page checks, Compare, and screenshots all sign in with it, where screenshots used to capture the "401 Unauthorized" page.
+- **Two new templates**, both read-only: **Compare Staging with Production**, and **Back Up Production Database**.
+- **Sidebar polish.** A thin border sets the sidebar apart from the page, and its highlight always slides to the item you click.
+
+Workflows already made from a template keep their old steps until they're made again from the template.
+
 ## 2.0.0 — 2026-12-10
 
 - **Workflows.** Build your update routine once and run it on every site at the same time. Open **Workflows** in the sidebar and drag in **Relays**, each doing one job: check for updates, apply them, export the database, check pages, take before-and-after screenshots, clean up a server, create, merge, and delete branches, wait for a deploy pipeline, publish a release, wait for your approval, and send a notification. Conditions split a workflow into paths, Relay Groups save a few Relays to reuse anywhere, and every save is a version you can go back to.
