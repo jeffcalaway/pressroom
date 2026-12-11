@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.3.0 — 2026-12-11
+
+- **One update method and one ZIP for every project.** In a plugin's details, turn on **Same for every project** and the update method you choose, and its ZIP, apply to every project with that plugin. Set WP All Import Pro or WP All Export Pro to **Require Manual Package** once and prepare the ZIP once. Sites whose own license is active still update normally, and any project can still choose its own method.
+- **Shared ZIPs on the Updates page.** When a plugin needs a ZIP in several projects, **Manual Action Required** lists it with the version and how many projects need it. One **Choose ZIP…** checks the file and readies every one of them. A ZIP older than the newest version reported asks before it's used, and a shared ZIP is never used where it isn't newer than what's installed.
+- **A ZIP for one project is offered to the rest.** Prepare a ZIP for one project, in the plugin's details or when an update run pauses for it, and PressRoom asks whether to use it in the other projects it would update.
+- **WP All Import Pro and WP All Export Pro licenses are activated.** **Add Saved License** used to put the key in the plugin without activating it with the vendor, so the site kept asking for a license. It now activates it, as the plugin's own Activate License button does, and says why if the vendor refuses.
+- **Add All adds every license at once**, then confirms every site together, instead of waiting for each site's check before starting the next.
+- **Help › Reload Window is gone** from the Help menu.
+- **Steadier controls.** Pressing a stat card on the Updates page no longer turns it see-through, and the example email and website in the license editor show as grey placeholders instead of blue links.
+
 ## 2.2.0 — 2026-12-11
 
 - **Snappier navigation.** Clicking a sidebar item lights it up at once, and the page follows right after, instead of the whole window pausing first. The highlight no longer slides. Activity and Settings open about twice as fast, since they now build only what's on screen.

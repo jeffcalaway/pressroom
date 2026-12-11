@@ -95,7 +95,7 @@ Have a folder full of sites? Click **Find Projects…** on the Projects page (or
 
 - **The sidebar** has six places, each a keystroke away: **Projects** (⌘1), **Updates** (⌘2), **Workflows** (⌘3), **Licenses** (⌘4), **Activity** (⌘5), and **Settings** (⌘6). ⌃⌘S hides it.
 - **A project's page** opens when you click a project. Its header has **Scan Project**, **Open Site**, **Run Workflow**, and **More**, and its tabs are **Overview**, **Updates**, **Environments** (Compare, Integrity, and Debug Log for your local site and each server), **History** (past update runs, and what changed between scans), and **Settings**.
-- **The menus** have the rest: **File › Add Project…** (⌘N), **Find Projects…** (⇧⌘N), **Import Workflows…**, and **Export All Workflows…**; **Project › Scan Project** (⌘R), **Scan All Projects** (⇧⌘R), **Update Projects…** (⇧⌘U), **All Servers**, and **Compare Two Addresses**; and **Help › Welcome Tour**, **PressRoom Tour**, **Tour a Feature**, **Reload Window** (⌥⌘R, if a screen ever draws wrong), and **Export Diagnostics…**.
+- **The menus** have the rest: **File › Add Project…** (⌘N), **Find Projects…** (⇧⌘N), **Import Workflows…**, and **Export All Workflows…**; **Project › Scan Project** (⌘R), **Scan All Projects** (⇧⌘R), **Update Projects…** (⇧⌘U), **All Servers**, and **Compare Two Addresses**; and **Help › Welcome Tour**, **PressRoom Tour**, **Tour a Feature**, and **Export Diagnostics…**.
 - **Not sure how something works?** Click the **?** in the screen's bottom-right corner to watch it done on made-up sites.
 
 ### Projects and scans
@@ -152,6 +152,8 @@ Click any plugin or theme to choose how it should be handled:
 - **Never Update:** for plugins you've customized or need to keep on a certain version. PressRoom won't touch them, ever.
 - **Require Manual Package:** for plugins you download yourself. PressRoom asks for the ZIP and checks it's the right plugin and a newer version before installing it.
 
+**One method and one ZIP for every project.** Turn on **Same for every project** under a plugin's update methods, and the method you choose, and its ZIP, apply to every project with that plugin. For plugins like WP All Import Pro, set **Require Manual Package** once and prepare the ZIP once. Sites whose own license is active still update normally, and any project can choose a method of its own. A shared ZIP is used only where it's newer than the installed version, so an old one is never reinstalled. When a new version comes out, the Updates page's **Shared ZIPs** card readies it in every project with one **Choose ZIP…**, and a ZIP you prepare for one project is offered to the other projects it would update. PressRoom keeps its own copy of shared ZIPs, so clearing your Downloads folder doesn't break them.
+
 You can leave a note on any plugin (for example, "Don't update past 6.2: breaks the booking form"), and PressRoom shows it wherever that plugin appears.
 
 In a hurry? **Right-click** a plugin or theme on the Updates page or a project's Updates tab and choose its update method for that project straight from the menu. Plugins installed by Composer, symlinked ones, must-use plugins, and drop-ins say why theirs can't change.
@@ -170,7 +172,7 @@ When a project's plugin needs its license and it may use one you saved, PressRoo
 
 - **Keys are locked with Touch ID.** Each key is sealed by your Mac's Secure Enclave, and only Touch ID (or your Mac's password) opens it, whether PressRoom is adding it to a site or showing or copying it; one fingerprint covers a couple of minutes. Keys are never written in plain text or logged, PressRoom shows only their last four characters, and a copied key is cleared from the clipboard after 90 seconds. Because the Keychain isn't involved, updating PressRoom never asks for your password. (On a Mac without a Secure Enclave, keys are kept in the Keychain.)
 - **You decide where each license goes.** Allow it for every project, or only the ones you choose, on the Licenses page or in each project's **Settings › Licenses**.
-- The Licenses page lists every site ready for a saved license (with **Add All**). Each license can show the projects that have its plugin (folded away until you open it, with a one-line summary), what their sites report, and when PressRoom added it.
+- The Licenses page lists every site ready for a saved license. **Add All** adds the license to every site at once, then confirms them all together. Each license can show the projects that have its plugin (folded away until you open it, with a one-line summary), what their sites report, and when PressRoom added it.
 - Only your local sites are changed, and only when you click. Staging and production aren't touched.
 
 ### Applying updates safely
