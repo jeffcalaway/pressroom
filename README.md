@@ -95,7 +95,7 @@ Have a folder full of sites? Click **Find Projects…** on the Projects page (or
 
 - **The sidebar** has six places, each a keystroke away: **Projects** (⌘1), **Updates** (⌘2), **Workflows** (⌘3), **Licenses** (⌘4), **Activity** (⌘5), and **Settings** (⌘6). ⌃⌘S hides it.
 - **A project's page** opens when you click a project. Its header has **Scan Project**, **Open Site**, **Run Workflow**, and **More**, and its tabs are **Overview**, **Updates**, **Environments** (Compare, Integrity, and Debug Log for your local site and each server), **History** (past update runs, and what changed between scans), and **Settings**.
-- **The menus** have the rest: **File › Add Project…** (⌘N), **Find Projects…** (⇧⌘N), **Import Workflows…**, and **Export All Workflows…**; **Project › Scan Project** (⌘R), **Scan All Projects** (⇧⌘R), **Update Projects…** (⇧⌘U), **All Servers**, and **Compare Two Addresses**; and **Help › Welcome Tour**, **PressRoom Tour**, **Tour a Feature**, and **Export Diagnostics…**.
+- **The menus** have the rest: **File › Add Project…** (⌘N), **Find Projects…** (⇧⌘N), **Import Workflows…**, and **Export All Workflows…**; **Project › Scan Project** (⌘R), **Scan All Projects** (⇧⌘R), **Update Projects…** (⇧⌘U), **All Servers**, and **Compare Two Addresses**; and **Help › Welcome Tour**, **PressRoom Tour**, **Tour a Feature**, **Reload Window** (⌥⌘R, if a screen ever draws wrong), and **Export Diagnostics…**.
 - **Not sure how something works?** Click the **?** in the screen's bottom-right corner to watch it done on made-up sites.
 
 ### Projects and scans
@@ -269,16 +269,16 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 <p align="center"><img src="images/workflows.png" width="820" alt="The Workflows page: Monthly Checkup, Weekly Health Check, and the Update Staging template, each with its Relays"></p>
 
-**Start one.** Click **New Workflow** and begin blank or from a template: *Production Health Check*, or one of the update templates, *Update All Environments*, *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
+**Start one.** Click **New Workflow** and begin blank or from a template (a blank one is kept only once you click **Save as Draft**; **Cancel** throws it away): *Production Health Check*, or one of the update templates, *Update All Environments*, *Update Staging and Production* (for projects with no Development site), *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
 
 **Build it.** Click a workflow to open it in the Builder.
 
 <p align="center"><img src="images/workflow-builder.png" width="820" alt="The Builder: the Relay Library on the left, the Monthly Checkup workflow's four Relays in the middle, and the workflow's details on the right"></p>
 
 - **Drag Relays in** from the **Relay Library** on the left. Search it, or browse by kind:
-  - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, and Sync ACF Fields.
+  - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, Cache Flush, and Sync ACF Fields.
   - **Quality & Validation:** HTTP Check, Capture Before Screenshots, Capture After Screenshots, Compare Screenshots, Visual Review, Comparison, Integrity Check, and Environment Cleanup.
-  - **Git & Deployment:** Check Repository, Checkout Branch, Create Branch, Merge Branch, Delete Branch, Git Operations, Wait for Pipeline, and Publish Release.
+  - **Git & Deployment:** Check Repository, Checkout Branch, Create Branch, Merge Branch, Delete Branch, Git Operations, Wait for Pipeline, Publish Release (for the site, a theme, or a plugin), and Update Composer Dependency.
   - **Workflow Control:** Condition, Manual Approval, Wait, and Exit Workflow.
   - **Utilities:** Send Notification and Run Command.
 - **Click a Relay** to set it up on the right: which environment it runs on (your local site, or a server from `wp-cli.yml`), its settings, and whether it runs on its own (**Automatic**), waits for you to start it (**Manual**), or waits for you to look at what it found (**Human Review**).

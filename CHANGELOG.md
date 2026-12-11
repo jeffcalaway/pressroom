@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.2.0 — 2026-12-11
+
+- **Snappier navigation.** Clicking a sidebar item lights it up at once, and the page follows right after, instead of the whole window pausing first. The highlight no longer slides. Activity and Settings open about twice as fast, since they now build only what's on screen.
+- **Cancel or Save as Draft for a new workflow.** A blank workflow from **New Workflow** has **Cancel**, which throws it away, and **Save as Draft**, which keeps it to finish later. Leaving one you never changed no longer leaves an "Untitled Workflow" behind.
+- **Group icons fixed and filled out.** Some of the newest group icons (most animals, and several personal-care ones) showed their names as text; they now draw. The icon picker has new **Animals** and **Personal Care** categories, more health, home, nature, and fun icons, and every category now has a similar number to choose from.
+- **A canceled Run no longer opens to a blank screen.** Its page draws properly, opens on the Relay where it stopped, its ring counts only what finished, and it stops telling you to open the Run you're already looking at.
+- **Help › Reload Window** (⌥⌘R) redraws the window from scratch if a screen ever looks wrong. It asks first when a workflow with unsaved changes is open.
+
+Also new in 2.1.0, but missing from its notes:
+
+- **Publish Release can release a theme or a plugin**, not just the site, bumping that theme's or plugin's version, changelog, and composer.json.
+- **Update Composer Dependency**, a new Relay that sets a package's version in composer.json (and updates composer.lock), such as a parent theme's new version straight from Publish Release.
+- **Cache Flush**, a new Relay that runs `wp cache flush`. The update templates now flush the object cache wherever they flush permalinks.
+- **Update Staging and Production**, a new template for projects without a Development site.
+- **Importing a workflow made with a newer PressRoom** asks you to update first, instead of failing.
+
 ## 2.1.0 — 2026-12-11
 
 - **Runs that leave you alone.** A long update Run now stops only to pick updates, at each review, and before cleaning up Production. Approving a review also approves the steps its button names, so **Approve and Deploy to Staging** merges and deploys without asking again. Progress notices (deployed, verifying, pushes and merges) go quietly to Notification Center with no banner or sound; anything that needs you, a rejection, and the finish still show a banner.
