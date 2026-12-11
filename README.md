@@ -360,9 +360,9 @@ Open **Settings** in the sidebar (⌘6) or **PressRoom › Settings…** (⌘,).
 
 ### Keeping PressRoom up to date
 
-PressRoom checks for new versions shortly after it opens and every few hours. When one is available, the menu bar icon gets an orange dot. Right-click it and choose **Update to PressRoom…**: PressRoom downloads the update, checks it's genuinely from PressRoom, installs it, and opens again in a few seconds. You can also choose **PressRoom › Check for Updates…** at any time.
+PressRoom checks for new versions as soon as it opens and every few hours. If the check when it opens finds one, PressRoom asks whether to download it and restart. A version found later just gives the menu bar icon an orange dot, so you're never interrupted mid-work. Right-click it and choose **Update to PressRoom…**: PressRoom downloads the update, checks it's genuinely from PressRoom, installs it, and opens again in a few seconds. You can also choose **PressRoom › Check for Updates…** at any time.
 
-Prefer it hands-off? Turn on **Download updates automatically** in **Settings › Updates**, and new versions download in the background, ready when you are.
+Prefer it hands-off? Turn on **Download updates automatically** in **Settings › Updates**, and new versions download in the background, ready when you are. A version found when PressRoom opens is downloaded first, then PressRoom asks whether to restart to start using it.
 
 ## Privacy and safety
 

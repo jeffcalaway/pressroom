@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 — 2026-12-11
+
+- **PressRoom asks to update when it opens.** It checks for a new version as soon as it opens. If there is one, it asks whether to **Download and Restart**. With **Download updates automatically** on, it downloads the update first, then asks whether to **Restart Now** to start using it. Updates found by the later checks every few hours still only show the menu bar dot, so you aren't interrupted mid-work.
+
 ## 2.3.0 — 2026-12-11
 
 - **One update method and one ZIP for every project.** In a plugin's details, turn on **Same for every project** and the update method you choose, and its ZIP, apply to every project with that plugin. Set WP All Import Pro or WP All Export Pro to **Require Manual Package** once and prepare the ZIP once. Sites whose own license is active still update normally, and any project can still choose its own method.
