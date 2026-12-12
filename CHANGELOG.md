@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.3 — 2026-12-11
+
+- **Failed updates can be tried again.** When an update fails during a workflow, the Run pauses and puts its previous files back. You can then **Try Again**, **Skip This Update**, **Stop Run**, or for a plugin, **Use a ZIP Instead…**. If an Apply Updates step already stopped on a failed update, **Try Again** on that step retries only what failed, keeps what already updated, and the commit's release notes still list everything. Undo puts back every attempt.
+- **Answer update prompts inside the Run.** A license, ZIP or failed-update question shows in the step's details, so you don't have to open the project.
+- **Clicking a step's action resumes a paused Run.** **Retry**, **Try Again** and **Continue Anyway** carry on right away, even when you'd paused the Run or its batch.
+- **WordPress downloads work with an outdated php.ini.** When php.ini points at certificate files that don't exist, as some FlyEnv setups do, PressRoom uses the Mac's own certificates for WP-CLI, so downloads no longer fail with cURL error 77. A connection error is also no longer mistaken for a missing license.
+- **Old site errors aren't blamed on updates.** An error a page already had before the run, such as PHP running out of memory, is no longer reported as a new problem when it happens again. Memory errors say what limit was hit and how to raise it. When an update is flagged, the message quotes the problem that caused it.
+- **Approve screenshot reviews faster.** Pages that look the same and have no new JavaScript errors no longer need marking one by one. Only the changed pages do. A review whose screenshots were deleted can still be approved.
+- **Run Center opens first** on the Workflows screen, and is now the first tab.
+- **Clearer Run pages.** Apply Updates shows amber, not green, when an update needs a look, and a stopped step has **Show Details** to jump to the results. A stopped Run's header shows a short headline, then your rejection note, then what happened, each on its own line. The branch a Condition took is highlighted in green. **Copy Log** shows that it copied. The running step's pulse is smooth.
+- **Clearer wording.** Update commits now say "Apply available WordPress updates". The launch sheet's "Steps that ask first" says what each switch does now. Long workflow names in the picker wrap, and hovering shows the full name and description.
+
 ## 2.3.2 — 2026-12-11
 
 - **Never Update plugins no longer ask for a license.** When a plugin is set to **Never Update** on a project, PressRoom stops warning that it needs a license there, since it won't be updated. Its license state is still listed under **Licenses**.
