@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.4.1 — 2026-12-11
+
+- **Approve after screenshots in fewer clicks.** In a workflow's screenshot review, clicking **Looks Good** on the last screenshot closes the review and approves the step, so the Run goes straight on to its next step. There's no **Done** or **Approve** to click afterwards.
+- **Looks Good stays put.** The button no longer turns into **Mark as Not Reviewed** the moment you click it. That option shows when you go back to a screenshot you've already marked.
+- **Leftover files no longer look like a problem.** An Integrity Check that finds leftover files on a server now finishes normally and shows how many it found, instead of an amber **Flagged** warning. It no longer pauses the Run either.
+- **Acting on a step carries on a paused Run.** Approving or rejecting a review, answering a question, clicking **Run Relay**, choosing updates, **Skip**, and answering an update's license, ZIP or failed-update question now resume the Run, even if you'd paused it or its batch. No more approving a step and wondering why nothing happened. Other Runs in a paused batch stay paused.
+- **Follow a Run again with one click.** After looking at another step, click the step that's running and the panel goes back to following the Run, moving to each next step by itself.
+- **Clean Up Screenshots, when you're done.** Reviewing a workflow's screenshots no longer asks whether to delete them when you reach the last one. A new **Clean Up Screenshots** step does that instead, near the end of the update templates: it asks "Delete this Run's screenshots?" with **Delete Screenshots** or **Keep Them**. Its settings choose every earlier step's screenshots (the default) or one step's, and it can run without asking. Workflows already made from a template get it once they're made again from the template.
+- **Get a text when a Run needs you.** In **Settings › Notifications**, enter your phone number or Apple ID email under **Text my phone when a Run needs me**. PressRoom then texts you through the Messages app on your Mac whenever a Run is waiting for you or finishes, reminders included, so you can step away from your desk. **Send a Test Text** checks it works; macOS asks once whether PressRoom may control Messages.
+- **Upgrade Database no longer fails over WP Engine's cache.** On WP Engine, upgrading the database could fail with "There was an error clearing object cache on webs" even though the upgrade worked. PressRoom now checks, and when the database is up to date the step finishes with a warning instead.
+
 ## 2.4.0 — 2026-12-11
 
 - **When an update fails, PressRoom walks you through the fix.** The Run pauses with the site as it was, says what went wrong in plain words, and lists the exact steps for your setup. For PHP running out of memory, that's which php.ini to open, the line to change, and how to restart your local server, whether you use FlyEnv, MAMP, Local or your own PHP. It also covers a site stuck in maintenance mode, an update lock, folder permissions, leftover upgrade files, PHP or WordPress version requirements, and failed downloads. What WordPress printed is under **Details**.
