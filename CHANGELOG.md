@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.5.0 — 2026-12-12
+
+- **Integrity is now File Audit.** Finding files left on a server after your repository removed them is now called **File Audit**, with a new icon. On a project's **Environments** tab, the button beside each server is **Audit**. In workflows, the Relay that does this is **File Audit**; workflows you already have keep working, and steps named after the old name, such as "Staging Integrity Check", are renamed to match ("Staging File Audit").
+- **New Integrity Check Relay.** It takes before screenshots, waits while you make your change, then takes after screenshots and shows what changed for you to approve or reject. Click **Run Relay** when your change is done. Or drop Relays between the before and after screenshots, and the after screenshots follow them on their own.
+- **A bigger script editor for Run Command.** Click a Run Command's script to open it in a large editor with shell syntax colors, line numbers, and auto-indent. Tab and Shift-Tab indent, ⌘] and ⌘[ shift lines, and ⌘/ comments them out. **Save** keeps your changes; **Cancel** asks before throwing them away. The editor is dark by default; change it under **Settings › General › Script editor**.
+- **New Integrity Check template.** Runs an Integrity Check on your local site that waits for your change, then checks the pages still load.
+- **Workflow cards show their whole description.** No more cut-off descriptions; the step icons of the cards in a row still line up. A Condition's or an Integrity Check's branch now hangs right under its own icon.
+- **Cancel asks before throwing away a new workflow.** If you've added anything to a workflow you haven't saved, **Cancel** asks first.
+
 ## 2.4.2 — 2026-12-11
 
 - **A notification your settings held back no longer looks like a problem.** When a workflow's Send Notification isn't shown because PressRoom was in front, or because you turned those notifications off, the step now finishes normally instead of with a warning. It still warns when macOS blocks PressRoom's notifications.

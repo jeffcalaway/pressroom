@@ -23,7 +23,7 @@ Everything happens on your Mac. There's no account, no subscription, and nothing
   - [Applying updates safely](#applying-updates-safely)
   - [Before-and-after screenshots](#before-and-after-screenshots)
   - [Compare environments](#compare-environments)
-  - [Integrity: leftover files on your servers](#integrity-leftover-files-on-your-servers)
+  - [File Audit: leftover files on your servers](#file-audit-leftover-files-on-your-servers)
   - [Debug log](#debug-log)
   - [Workflows](#workflows)
   - [Activity](#activity)
@@ -61,7 +61,7 @@ You only need to do this once. After that, PressRoom opens normally and keeps it
 - A Mac with **macOS 14 Sonoma** or later.
 - WordPress sites on your Mac, run with **[Local](https://localwp.com)**, **[MAMP](https://www.mamp.info)**, **[FlyEnv](https://www.flyenv.com)**, or your own PHP and MySQL.
 - **[WP-CLI](https://wp-cli.org)**. Local already includes it. If your Mac doesn't have it, PressRoom installs the official copy for its own use when you add a project (no password needed, and nothing else on your Mac changes).
-- For the server features (Integrity, and comparing with staging or production): SSH access to your servers, and optionally a GitLab account.
+- For the server features (File Audit, and comparing with staging or production): SSH access to your servers, and optionally a GitLab account.
 
 ## Your first project
 
@@ -94,7 +94,7 @@ Have a folder full of sites? Click **Find Projects…** on the Projects page (or
 ### Finding your way around
 
 - **The sidebar** has six places, each a keystroke away: **Projects** (⌘1), **Updates** (⌘2), **Workflows** (⌘3), **Licenses** (⌘4), **Activity** (⌘5), and **Settings** (⌘6). ⌃⌘S hides it.
-- **A project's page** opens when you click a project. Its header has **Scan Project**, **Open Site**, **Run Workflow**, and **More**, and its tabs are **Overview**, **Updates**, **Environments** (Compare, Integrity, and Debug Log for your local site and each server), **History** (past update runs, and what changed between scans), and **Settings**.
+- **A project's page** opens when you click a project. Its header has **Scan Project**, **Open Site**, **Run Workflow**, and **More**, and its tabs are **Overview**, **Updates**, **Environments** (Compare, Audit, and Debug Log for your local site and each server), **History** (past update runs, and what changed between scans), and **Settings**.
 - **The menus** have the rest: **File › Add Project…** (⌘N), **Find Projects…** (⇧⌘N), **Import Workflows…**, and **Export All Workflows…**; **Project › Scan Project** (⌘R), **Scan All Projects** (⇧⌘R), **Update Projects…** (⇧⌘U), **All Servers**, and **Compare Two Addresses**; and **Help › Welcome Tour**, **PressRoom Tour**, **Tour a Feature**, and **Export Diagnostics…**.
 - **Not sure how something works?** Click the **?** in the screen's bottom-right corner to watch it done on made-up sites.
 
@@ -237,15 +237,15 @@ Click any page for the side-by-side review. Here, staging's Services page is mis
 
 <p align="center"><img src="images/compare-review.png" width="820" alt="Reviewing a comparison: the Services page on Local and Staging, with an error only Staging throws and the plugin it came from"></p>
 
-### Integrity: leftover files on your servers
+### File Audit: leftover files on your servers
 
-When you delete a plugin or theme from your Git repository and deploy, the old files often stay on the server. **Integrity** finds them.
+When you delete a plugin or theme from your Git repository and deploy, the old files often stay on the server. **File Audit** finds them.
 
 1. Sign in to GitLab in **Settings › GitLab** (PressRoom only reads; it can't change your repositories). PressRoom uses it to learn which version of your code each server is running.
-2. Open a project's **Environments** tab, click **Integrity** beside a server, and click **Scan**. The tab shows what each server's last scan found. To see every project's servers at once, choose **All Servers** from the **⋯** menu on the Projects page (or **Project › All Servers**): it lists what each was compared with and what was found, and **Scan All Servers** checks them one after another. PressRoom lists the server's files over SSH and compares them with your repository. If your server doesn't recognize this Mac yet, PressRoom walks you through setting up an SSH key. Hosts that allow SFTP but no shell are noticed and scanned over SFTP.
+2. Open a project's **Environments** tab, click **Audit** beside a server, and click **Scan**. The tab shows what each server's last scan found. To see every project's servers at once, choose **All Servers** from the **⋯** menu on the Projects page (or **Project › All Servers**): it lists what each was compared with and what was found, and **Scan All Servers** checks them one after another. PressRoom lists the server's files over SSH and compares them with your repository. If your server doesn't recognize this Mac yet, PressRoom walks you through setting up an SSH key. Hosts that allow SFTP but no shell are noticed and scanned over SFTP.
 3. Files your repository deleted that are still on the server are listed by plugin, theme, or folder, with the commit that removed them. Uploads, caches, WordPress itself, and the site's icons are never listed.
 
-   <p align="center"><img src="images/integrity.png" width="820" alt="Integrity on staging: 25,859 files on the server, 582 leftovers, and a removed gallery plugin's folder still on the server with the commit that removed it"></p>
+   <p align="center"><img src="images/integrity.png" width="820" alt="File Audit on staging: 25,859 files on the server, 582 leftovers, and a removed gallery plugin's folder still on the server with the commit that removed it"></p>
 
 4. To clean up, choose the files and confirm: a whole folder with its switch, or single files after **Show Files**. PressRoom backs them up to your Mac first, checks the backup, removes them, and checks the site still loads. **Restore** puts them back if you need to.
 
@@ -271,7 +271,7 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 <p align="center"><img src="images/workflows.png" width="820" alt="The Workflows page: Monthly Checkup, Weekly Health Check, and the Update Staging template, each with its Relays"></p>
 
-**Start one.** Click **New Workflow** and begin blank or from a template (a blank one is kept only once you click **Save as Draft**; **Cancel** throws it away): *Production Health Check*, or one of the update templates, *Update All Environments*, *Update Staging and Production* (for projects with no Development site), *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
+**Start one.** Click **New Workflow** and begin blank or from a template (a blank one is kept only once you click **Save as Draft**; **Cancel** throws it away): *Production Health Check*, *Integrity Check*, or one of the update templates, *Update All Environments*, *Update Staging and Production* (for projects with no Development site), *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
 
 **Build it.** Click a workflow to open it in the Builder.
 
@@ -279,12 +279,13 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 - **Drag Relays in** from the **Relay Library** on the left. Search it, or browse by kind:
   - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, Cache Flush, and Sync ACF Fields.
-  - **Quality & Validation:** HTTP Check, Capture Before Screenshots, Capture After Screenshots, Compare Screenshots, Visual Review, Comparison, Integrity Check, and Environment Cleanup.
+  - **Quality & Validation:** HTTP Check, Integrity Check, Capture Before Screenshots, Capture After Screenshots, Compare Screenshots, Visual Review, Comparison, File Audit, and Environment Cleanup.
   - **Git & Deployment:** Check Repository, Checkout Branch, Create Branch, Merge Branch, Delete Branch, Git Operations, Wait for Pipeline, Publish Release (for the site, a theme, or a plugin), and Update Composer Dependency.
   - **Workflow Control:** Condition, Manual Approval, Wait, and Exit Workflow.
-  - **Utilities:** Send Notification and Run Command.
+  - **Utilities:** Send Notification and Run Command. Click a Run Command's script to write it in a full-size editor with shell colors, line numbers, and indenting (Tab, ⌘[ and ⌘], ⌘/ to comment). It's dark unless you change **Script editor** in Settings.
 - **Click a Relay** to set it up on the right: which environment it runs on (your local site, or a server from `wp-cli.yml`), its settings, and whether it runs on its own (**Automatic**), waits for you to start it (**Manual**), or waits for you to look at what it found (**Human Review**).
 - **Conditions** split a workflow into paths, such as "Anything to update?": **Yes** goes on, **No** ends the Run.
+- **Integrity Check** guards a change against breaking the front end. It takes before screenshots, then waits while you make your change; click **Run Relay** when you're done, and it takes after screenshots and shows what changed for you to approve or reject. To make the change part of the workflow instead, drop Relays between its before and after screenshots: they run in place of the wait, and the after screenshots follow on their own. The *Integrity Check* template runs one on your local site and checks the pages still load after.
 - **Select several Relays** and right-click to **Group in Section**, or **Save as Relay Group**, a reusable piece that waits in the Relay Library for any workflow. The Development, Staging, and Production groups come built in.
 - **Variables**, with nothing selected, are values you fill in each time you run it, such as the release type.
 - **Each Save is a new version.** **Restore an Earlier Version** goes back, and **Revert** drops unsaved changes.
@@ -319,7 +320,7 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 ### Notifications
 
-PressRoom can tell you when long work finishes: scans, update runs (and when a run needs you), integrity scans and cleanups, comparisons, and workflow Runs (and when one needs you). Choose which in **Settings › Notifications**. Each project can follow those settings, choose its own, or stay quiet. By default, notifications only appear when you're working in another app.
+PressRoom can tell you when long work finishes: scans, update runs (and when a run needs you), file audits and cleanups, comparisons, and workflow Runs (and when one needs you). Choose which in **Settings › Notifications**. Each project can follow those settings, choose its own, or stay quiet. By default, notifications only appear when you're working in another app.
 
 <p align="center"><img src="images/notifications.png" width="620" alt="Notification settings: a switch for each kind of work, quiet while PressRoom is in front, and a sound"></p>
 
@@ -346,12 +347,12 @@ Open **Settings** in the sidebar (⌘6) or **PressRoom › Settings…** (⌘,).
 - **General:** Light, Dark, or System appearance; open PressRoom at login; show or hide the menu bar icon; and **Take the Full Tour** to have PressRoom show you around again, or **Tour a Feature** to watch just one part, such as cleaning up a server (on made-up sites, so nothing real is touched).
 - **Updates:** check for new versions of PressRoom, automatically or with **Check Now**, and download them automatically.
 - **Scanning:** how many projects scan at once.
-- **Schedules:** scheduled scans and Integrity checks.
+- **Schedules:** scheduled scans and file audits.
 - **Notifications:** what PressRoom tells you about.
 - **Updates and Recovery:** export the database before update runs, take screenshots by default, and the recovery points kept.
 - **Visual Profiles:** the pages, widths, and sensitivity your screenshots use.
 - **Screenshots:** how long screenshots and comparisons are kept, and **Delete All…**.
-- **Integrity Cleanups:** how long cleanup backups are kept.
+- **File Audit Cleanups:** how long cleanup backups are kept.
 - **SSH, GitLab, and GitHub:** PressRoom's SSH key, and your GitLab and GitHub sign-ins.
 - **Appearance:** PressRoom's app icon, and whether plugins show their own icons.
 - **Detected Tools:** the PHP, WP-CLI, and other tools PressRoom found.
@@ -367,14 +368,14 @@ Prefer it hands-off? Turn on **Download updates automatically** in **Settings �
 ## Privacy and safety
 
 - **Everything stays on your Mac.** No account, analytics, or tracking.
-- **Scans, comparisons, integrity scans, and debug logs only read.** Files change only when you apply or restore updates (on your local sites), confirm a cleanup (on a server, after a backup), confirm clearing a debug log, or run a workflow whose Relays change things (such as Apply Updates, Git Operations, or Publish Release), which you choose and start yourself.
+- **Scans, comparisons, file audits, and debug logs only read.** Files change only when you apply or restore updates (on your local sites), confirm a cleanup (on a server, after a backup), confirm clearing a debug log, or run a workflow whose Relays change things (such as Apply Updates, Git Operations, or Publish Release), which you choose and start yourself.
 - **License keys are locked with Touch ID.** Keys you save in PressRoom are sealed by your Mac's Secure Enclave and opened only with Touch ID or your password, to add one to a local site (sent to WP-CLI without appearing on any command line) or to show or copy it. Keys already on your sites are never read: license checks look only at whether a license is active.
-- **What goes online:** WordPress's own update checks (to WordPress.org and your plugins' vendors), plugin icons (you can turn these off), GitLab and GitHub (only if you sign in, read-only), your servers over SSH or SFTP (only for Integrity, debug logs, and reading another environment's updates if you turn that on), your Composer repositories (to check Composer-installed plugins and themes for updates, and to download a release's changelog), the pages you compare, and GitHub to check for new versions of PressRoom.
-- PressRoom never commits, pushes, or fetches with Git unless you click **Fetch from origin** in Integrity, or run a workflow whose Git Relays do (such as Git Operations, Merge Branch, or Publish Release).
+- **What goes online:** WordPress's own update checks (to WordPress.org and your plugins' vendors), plugin icons (you can turn these off), GitLab and GitHub (only if you sign in, read-only), your servers over SSH or SFTP (only for File Audit, debug logs, and reading another environment's updates if you turn that on), your Composer repositories (to check Composer-installed plugins and themes for updates, and to download a release's changelog), the pages you compare, and GitHub to check for new versions of PressRoom.
+- PressRoom never commits, pushes, or fetches with Git unless you click **Fetch from origin** in File Audit, or run a workflow whose Git Relays do (such as Git Operations, Merge Branch, or Publish Release).
 
 ## Troubleshooting
 
-**PressRoom crashed, or a scan or update failed.** PressRoom keeps a diagnostics log of what it does, and saves a report on its own whenever a scan, update run, integrity scan or cleanup, or comparison fails or is stopped, or when PressRoom quits unexpectedly (with macOS's crash report, when there is one). After an unexpected quit, PressRoom says so when it opens again. To get help, open **Settings › Diagnostics** (or **Help › Export Diagnostics…**), click **Export…**, and share the `.zip` it saves. It includes site names, folder paths, and server addresses, but never passwords, keys, or license keys. Everything stays on your Mac (in `~/Library/Logs/PressRoom`) until you share it.
+**PressRoom crashed, or a scan or update failed.** PressRoom keeps a diagnostics log of what it does, and saves a report on its own whenever a scan, update run, file audit or cleanup, or comparison fails or is stopped, or when PressRoom quits unexpectedly (with macOS's crash report, when there is one). After an unexpected quit, PressRoom says so when it opens again. To get help, open **Settings › Diagnostics** (or **Help › Export Diagnostics…**), click **Export…**, and share the `.zip` it saves. It includes site names, folder paths, and server addresses, but never passwords, keys, or license keys. Everything stays on your Mac (in `~/Library/Logs/PressRoom`) until you share it.
 
 **macOS says "PressRoom" Not Opened.** See the [first-launch steps](#install) above: **System Settings › Privacy & Security › Open Anyway**, near the bottom.
 
@@ -384,7 +385,7 @@ Prefer it hands-off? Turn on **Download updates automatically** in **Settings �
 
 **A server I added to `wp-cli.yml` doesn't show up.** PressRoom reads a project's aliases when you add it. After editing `wp-cli.yml`, click **Check Again** on the project's Overview, beside WP-CLI aliases (it's also in the project's **⋯** menu, and on its **Environments** tab). New, changed, and removed aliases are listed there, and new servers appear on the Environments tab right away; if nothing changed, a message at the bottom of the window says so.
 
-**Integrity says the server didn't answer.** Some hosts only accept SSH from approved addresses. PressRoom tells you if that's likely, and whether you have a VPN that isn't connected.
+**File Audit says the server didn't answer.** Some hosts only accept SSH from approved addresses. PressRoom tells you if that's likely, and whether you have a VPN that isn't connected.
 
 **An update didn't install.** Updates install only when PressRoom is in your Applications folder. If it's running from the installer or your Downloads folder, drag it into Applications, open it from there, and update again.
 
