@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.4.0 — 2026-12-11
+
+- **When an update fails, PressRoom walks you through the fix.** The Run pauses with the site as it was, says what went wrong in plain words, and lists the exact steps for your setup. For PHP running out of memory, that's which php.ini to open, the line to change, and how to restart your local server, whether you use FlyEnv, MAMP, Local or your own PHP. It also covers a site stuck in maintenance mode, an update lock, folder permissions, leftover upgrade files, PHP or WordPress version requirements, and failed downloads. What WordPress printed is under **Details**.
+- **Let PressRoom make the fix.** Where it's safe, a button makes the change for you after asking, such as **Raise the Limit to 512M for Me…**, which keeps a backup of php.ini. **Check My Fix** confirms the change took before you carry on.
+- **Carry on without starting over.** After fixing a problem an update caused, **Check the Site Again** loads the site again. If it's healthy, the Run carries on by itself; if not, it says what's still wrong. Errors the site already had before the Run aren't counted against the update.
+- **Clearer problem cards.** A failed or flagged step says what happened, what it means, what's already done, what to do next, and what retrying or skipping will change. The Run's header has **Go to Problem** and **Copy Summary**, and shows where each environment stands.
+- **Know when a Run is waiting on you**, or on another Run, with **Open That Run** to see which.
+- **Safer releases.** Trying a release again reuses a version that never reached the server instead of skipping to the next one. A merge you finished by hand is remembered, so undoing it works.
+- **Undo after a canceled or rejected Run**, and skipping a step always says what skipping it means first.
+- **Clearer notifications** say whether a step failed, was interrupted or needs a decision, and where the live site stands.
+
 ## 2.3.3 — 2026-12-11
 
 - **Failed updates can be tried again.** When an update fails during a workflow, the Run pauses and puts its previous files back. You can then **Try Again**, **Skip This Update**, **Stop Run**, or for a plugin, **Use a ZIP Instead…**. If an Apply Updates step already stopped on a failed update, **Try Again** on that step retries only what failed, keeps what already updated, and the commit's release notes still list everything. Undo puts back every attempt.
