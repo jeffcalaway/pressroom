@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.2 — 2026-12-11
+
+- **A notification your settings held back no longer looks like a problem.** When a workflow's Send Notification isn't shown because PressRoom was in front, or because you turned those notifications off, the step now finishes normally instead of with a warning. It still warns when macOS blocks PressRoom's notifications.
+
 ## 2.4.1 — 2026-12-11
 
 - **Approve after screenshots in fewer clicks.** In a workflow's screenshot review, clicking **Looks Good** on the last screenshot closes the review and approves the step, so the Run goes straight on to its next step. There's no **Done** or **Approve** to click afterwards.
