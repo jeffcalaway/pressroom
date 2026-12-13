@@ -300,9 +300,17 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 <p align="center"><img src="images/batch-board.png" width="820" alt="The Batch Board: Monthly Checkup on five projects, three waiting for review, one completed, and Studio Nine stopped at Check for Updates"></p>
 
+While Relays work, the header plays a short illustration of what they're doing, beside the stops still ahead for you:
+
+<p align="center"><img src="images/batch-live.png" width="820" alt="The Batch Board mid-Run: four projects on Check for Updates, its radar illustration sweeping for updates in the header"></p>
+
 **Run Details.** Click a project on the board (or in the Run Center) for its Run: each Relay down the left, and on the right what the chosen one found, the settings it used, and its log.
 
 <p align="center"><img src="images/run-details.png" width="820" alt="Run Details for Acme Marketing: Check for Updates and HTTP Check done, Approve the Report waiting for review"></p>
+
+While a Relay runs, its card plays the same illustration, with what it's working on and for how long:
+
+<p align="center"><img src="images/run-live.png" width="820" alt="Run Details for Harbor Coffee while Check for Updates runs: the radar illustration, Scanning Harbor Coffee, and the live log"></p>
 
 - **When a Run waits for you,** the button is right there: **Review…** to approve, **Choose Updates…** to pick which updates to apply, **Run Relay** for a Manual step, or **Add Login…** when a password-protected site asks for one (the login is kept in your Keychain for next time). A notification tells you, too.
 - **When a Relay fails,** it says what happened, what already finished, and whether retrying is safe: **Retry**, **Skip**, or **Continue Anyway**.
