@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.6.1 — 2026-12-13
+
+- **See which version you're on.** PressRoom's version now sits quietly at the bottom of the sidebar. Hover over it for the build number, or select it to copy.
+
 ## 2.6.0 — 2026-12-13
 
 - **Watch each step do its work.** While a Relay runs, its panel in the Run Center shows a small animated illustration of what it's doing: plugins getting their updates and their new version numbers, a database exported to a file, permalinks swirling away and coming back fresh, ACF fields filling in from their JSON file, a camera capturing your pages, screenshots compared side by side, leftover files flagged and cleared away, branches growing and merging, a rocket for a release, and more. There's one for every Relay.
