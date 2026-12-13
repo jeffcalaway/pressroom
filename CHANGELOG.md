@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.6.0 — 2026-12-13
+
+- **Watch each step do its work.** While a Relay runs, its panel in the Run Center shows a small animated illustration of what it's doing: plugins getting their updates and their new version numbers, a database exported to a file, permalinks swirling away and coming back fresh, ACF fields filling in from their JSON file, a camera capturing your pages, screenshots compared side by side, leftover files flagged and cleared away, branches growing and merging, a rocket for a release, and more. There's one for every Relay.
+- **A moment to celebrate.** When a step finishes cleanly, its panel holds for a beat with a check and how long it took before moving on. On a Batch's board, each project that finishes cleanly gets a quick sweep across its row and a check on its picture.
+- **The Batch hero shows the action.** While a Batch runs and nothing needs you, the hero at the top plays the step most projects are on, with their initials beside it.
+- **Calm when you need it.** With **Reduce Motion** on in macOS, the illustrations hold still. A finished step's illustration stops moving too.
+
 ## 2.5.0 — 2026-12-12
 
 - **Integrity is now File Audit.** Finding files left on a server after your repository removed them is now called **File Audit**, with a new icon. On a project's **Environments** tab, the button beside each server is **Audit**. In workflows, the Relay that does this is **File Audit**; workflows you already have keep working, and steps named after the old name, such as "Staging Integrity Check", are renamed to match ("Staging File Audit").
