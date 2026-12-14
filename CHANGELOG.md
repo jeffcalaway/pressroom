@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.7.0 — 2026-12-14
+
+- **Ask when it runs.** Any setting you type or pick on a Relay now has an **Ask when it runs** button beside its name. Turn it on and the workflow keeps no value for it: when a Run reaches that Relay, it waits and asks you, so one workflow can fit the occasion, such as a different version each time. Click **Enter Values…** in the Run Center (or open the notification), fill them in, and click **Run Relay**. PressRoom checks the values before it runs, such as a version looking like 1.4.0.
+- **Update Composer Dependency, your way.** Choose which composer.json it changes: the project's own (the default), the active theme's, or a specific file. If the package is already at that version, it changes nothing and tells you it was skipped. Relays you already have keep the file they used.
+- **New Run Composer Update Relay.** Runs `composer update` on the same choice of composer.json, and tells later steps whether composer.lock changed. Composer now runs with your site's own PHP.
+- **Both Composer Relays have their own illustrations** while they run: a version tag dropping onto composer.json, and packages locking into composer.lock.
+- **Conditions can branch on more.**
+  - An Integrity Check now reports whether the change was approved and whether every page matched, so a Condition after it can decide what happens next.
+  - "Contains" on a list of updates, jobs, or pages now finds an item by name; before, it never matched.
+  - Dates compare as dates: "is 2026-12-14" matches any time that day.
+  - An empty value, such as review notes nobody wrote, counts as empty instead of pausing the Run.
+  - A Publish Release's or Roll Back Release's version can be compared as greater or less than another.
+
 ## 2.6.1 — 2026-12-13
 
 - **See which version you're on.** PressRoom's version now sits quietly at the bottom of the sidebar. Hover over it for the build number, or select it to copy.
