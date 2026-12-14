@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.8.1 — 2026-12-14
+
+- **Release notes can say which version they're for.** In Publish Release's **Release notes**, **Insert Value** now offers the release's own **Version** and **Previous version**, filled in when the release runs. For example, "Released Version" is written as "Released 1.4.1".
+- **No empty workflow left behind.** Starting a tour (or going to another page) from a new workflow you hadn't changed no longer leaves an empty "Untitled Workflow" in your list.
+- **Paths that end the Run keep their line.** When a Condition's other path is taller, as with a Condition inside a Condition, the shorter path's line now runs all the way down to "Ends the Run" instead of stopping partway.
+
 ## 2.8.0 — 2026-12-14
 
 - **Choice variables.** A workflow variable can now be a **Choice**: list its choices one per row with **Add Choice**, and switch on **Default** for the one picked unless you change it. When a Run starts, you pick from them. Variables that already had choices open as Choices.
