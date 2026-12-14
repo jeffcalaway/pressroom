@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.8.0 — 2026-12-14
+
+- **Choice variables.** A workflow variable can now be a **Choice**: list its choices one per row with **Add Choice**, and switch on **Default** for the one picked unless you change it. When a Run starts, you pick from them. Variables that already had choices open as Choices.
+- **New tours for the Builder.** Open them from the "?" button in the Builder or on the Workflows page:
+  - **Build a real workflow, start to finish**: from Start From Scratch to a saved workflow with a Condition, a variable, and a notification.
+  - **Use variables in relays**: add variables, offer a set of choices, and use them in settings with **Insert Value**.
+  - **Branch with Conditions**: write rules, match all or any, name the paths, and end the Run on one of them.
+  - **Sections and Relay Groups**: organize Relays into Sections, save a Relay Group, and share it by export and import.
+  - **Check pages with Integrity Check**: screenshot pages before and after a change, then decide what happens based on your approval.
+- **Tours show every step.** The guide types names and values, opens menus and picks from them, and clicks each button the way you would, instead of values appearing ready-made.
+- **Start From Scratch.** New Workflow's Blank choice is now **Start From Scratch**.
+- **Tour fixes.** Pausing a tour dims the guide too. Every example project can run workflows with Git Operations.
+
 ## 2.7.0 — 2026-12-14
 
 - **Ask when it runs.** Any setting you type or pick on a Relay now has an **Ask when it runs** button beside its name. Turn it on and the workflow keeps no value for it: when a Run reaches that Relay, it waits and asks you, so one workflow can fit the occasion, such as a different version each time. Click **Enter Values…** in the Run Center (or open the notification), fill them in, and click **Run Relay**. PressRoom checks the values before it runs, such as a version looking like 1.4.0.

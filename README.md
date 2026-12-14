@@ -271,7 +271,7 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 <p align="center"><img src="images/workflows.png" width="820" alt="The Workflows page: Monthly Checkup, Weekly Health Check, and the Update Staging template, each with its Relays"></p>
 
-**Start one.** Click **New Workflow** and begin blank or from a template (a blank one is kept only once you click **Save as Draft**; **Cancel** throws it away): *Production Health Check*, *Integrity Check*, or one of the update templates, *Update All Environments*, *Update Staging and Production* (for projects with no Development site), *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
+**Start one.** Click **New Workflow** and choose **Start From Scratch** or a template (a workflow started from scratch is kept only once you click **Save as Draft**; **Cancel** throws it away): *Production Health Check*, *Integrity Check*, or one of the update templates, *Update All Environments*, *Update Staging and Production* (for projects with no Development site), *Update Development*, *Update Staging*, and *Update Production*. The update templates apply updates locally on their own branch, then merge, wait for your deploy pipelines, and check each environment, stopping for your approval along the way.
 
 **Build it.** Click a workflow to open it in the Builder.
 
@@ -288,7 +288,7 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 - **Conditions** split a workflow into paths, such as "Anything to update?": **Yes** goes on, **No** ends the Run.
 - **Integrity Check** guards a change against breaking the front end. It takes before screenshots, then waits while you make your change; click **Run Relay** when you're done, and it takes after screenshots and shows what changed for you to approve or reject. To make the change part of the workflow instead, click its **Make your changes** step or drop Relays onto it: they take that step's place, and the after screenshots follow on their own. The *Integrity Check* template runs one on your local site and checks the pages still load after.
 - **Select several Relays** and right-click to **Group in Section**, or **Save as Relay Group**, a reusable piece that waits in the Relay Library for any workflow. The Development, Staging, and Production groups come built in.
-- **Variables**, with nothing selected, are values you fill in each time you run it, such as the release type.
+- **Variables**, with nothing selected, are values you fill in each time you run it, such as the release type. A **Choice** offers a set of values to pick from, with one as the default.
 - **Each Save is a new version.** **Restore an Earlier Version** goes back, and **Revert** drops unsaved changes.
 
 <p align="center"><img src="images/ask-when-it-runs.png" width="820" alt="The Builder with Update Composer Dependency selected: its Version is set to Ask when it runs, so the workflow keeps no version and asks for one each Run"></p>
