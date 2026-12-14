@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.9.0 — 2026-12-14
+
+- **Clearer problems, with the next step one click away.** When a step fails, needs a decision, or warns, the card now says in plain words what happened, whether your live site is affected, and what to do, as numbered steps. Commands to run have a **Copy** button, and buttons take you straight there: **Open in Terminal**, the file with a merge conflict, the pipeline job that failed, the project's Environments or Settings tab, WP Engine's User Portal, the NitroPack dashboard, wp-admin, the pages that failed a check, Compare, File Audit, or **Set Up SSH Access…**.
+- **A server whose key changed is one click to fix.** After your host confirms the server was moved or rebuilt, click **Check New Server Key…** on the failed step, in File Audit, or in the Debug Log, compare the key with the one your host shows, and click **Trust the New Key**. No Terminal commands needed.
+- **Updates from the Updates tab carry into a workflow.** Updates you installed on the Updates tab and haven't committed show up in Apply Updates as already applied and are committed with the rest. Check Repository can go on when the only uncommitted changes are those updates.
+- **Sites without a Staging deploy.** Wait for the Release Deployments no longer fails when a pipeline has no Staging job, and it finishes as soon as Production's deploy is done.
+- **Your local release branch stays current.** After Publish Release, a checked-out release branch with no uncommitted changes is brought up to date, so it no longer shows as behind.
+- **Gentler database exports.** Exporting a large database no longer locks its tables while it runs.
+- **Upgrade Database skips when there's nothing to do**, so WP Engine sites no longer get a cache warning after a no-op upgrade.
+- **Cache Flush clears more.** It also clears WP Engine's page cache on WP Engine, and NitroPack's cache when NitroPack is active.
+
 ## 2.8.3 — 2026-12-14
 
 - **Trusting a new server no longer asks for a new SSH key.** **Check and Trust Server…** now shows the server's key fingerprint and **Trust This Server**, then connects with the SSH access you already use in Terminal. The SSH key setup appears only if the server doesn't accept this Mac's keys.
