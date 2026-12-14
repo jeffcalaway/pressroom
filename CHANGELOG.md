@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.8.2 — 2026-12-14
+
+- **Trust a new server right from a failed step.** When a step stops because PressRoom hasn't connected to a server before, click **Check and Trust Server…**. Check the server's key fingerprint, click **Trust This Server**, then **Retry**. If a server's key has *changed*, there's still no button: confirm that with your host first.
+- **Exporting no longer flags Condition rules.** A Condition rule that checks an earlier step's result was listed under "May be private" as "Looks like a key or password" when exporting a workflow. It's just PressRoom's own reference to that step, so it's no longer flagged.
+
 ## 2.8.1 — 2026-12-14
 
 - **Release notes can say which version they're for.** In Publish Release's **Release notes**, **Insert Value** now offers the release's own **Version** and **Previous version**, filled in when the release runs. For example, "Released Version" is written as "Released 1.4.1".
