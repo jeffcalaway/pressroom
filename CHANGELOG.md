@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.3 — 2026-12-14
+
+- **Trusting a new server no longer asks for a new SSH key.** **Check and Trust Server…** now shows the server's key fingerprint and **Trust This Server**, then connects with the SSH access you already use in Terminal. The SSH key setup appears only if the server doesn't accept this Mac's keys.
+
 ## 2.8.2 — 2026-12-14
 
 - **Trust a new server right from a failed step.** When a step stops because PressRoom hasn't connected to a server before, click **Check and Trust Server…**. Check the server's key fingerprint, click **Trust This Server**, then **Retry**. If a server's key has *changed*, there's still no button: confirm that with your host first.
