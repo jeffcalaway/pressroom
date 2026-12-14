@@ -291,6 +291,8 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 - **Variables**, with nothing selected, are values you fill in each time you run it, such as the release type.
 - **Each Save is a new version.** **Restore an Earlier Version** goes back, and **Revert** drops unsaved changes.
 
+<p align="center"><img src="images/ask-when-it-runs.png" width="820" alt="The Builder with Update Composer Dependency selected: its Version is set to Ask when it runs, so the workflow keeps no version and asks for one each Run"></p>
+
 **Run it.** Click **Run…** in the Builder, **Run a Workflow** on the Workflows page, **Run Workflow** on a project's page, or **Select** projects on the Projects page and click **Run Workflow** in the bar. Choose the projects and fill in any variables. Under **Options**, choose which steps stop to ask you, and how many projects run at once (all of them, by default). PressRoom checks each project has what the workflow needs before anything starts, and nothing that changes a server runs without your go-ahead.
 
 **The Run Center** lists every Run, with whatever is waiting for you at the top:
