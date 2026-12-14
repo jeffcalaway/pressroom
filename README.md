@@ -275,7 +275,7 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 
 **Build it.** Click a workflow to open it in the Builder.
 
-<p align="center"><img src="images/workflow-builder.png" width="820" alt="The Builder: the Relay Library on the left, the Monthly Checkup workflow's four Relays in the middle, and the workflow's details on the right"></p>
+<p align="center"><img src="images/workflow-builder.png" width="820" alt="The Builder: the Relay Library on the left, the Monthly Checkup workflow's four Relays in the middle, and the workflow's details on the right, with a Report variable offering Summary or Full details"></p>
 
 - **Drag Relays in** from the **Relay Library** on the left. Search it, or browse by kind:
   - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, Cache Flush, and Sync ACF Fields.
