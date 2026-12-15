@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.10.1 — 2026-12-15
+
+- **Cleaning up the update branch works without a `develop` branch.** After an update was merged into `master`, the last step switched to `develop` before deleting the update branch, so it failed on repositories that don't have one. It now switches to `master`, the branch the update was merged into. Workflows you've already saved are fixed automatically; start a new Run to use the fix.
+- **Update a workflow when its template improves.** When a new version of PressRoom improves a template, workflows you made from it show **Update** on their card and **Update Available** in the Builder. See each change first, choose which ones to take, then click **Update**.
+- **Your own changes are safe.** Anything you changed yourself is marked **You changed this** and stays as it is unless you choose the template's version. Steps you added are kept, and steps you deleted stay deleted. **Keep Mine** skips the update, and **Restore an Earlier Version** goes back after one.
+
 ## 2.10.0 — 2026-12-14
 
 - **Settings used, at a glance.** In a Run, a step's **Settings used** is now a clear card: earlier steps by name instead of a long ID, what was on and off as a checklist, paths and slugs as chips, scripts as code, and commit messages with the Run's real values filled in. What to do if something comes up has its own part.
