@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.10.0 — 2026-12-14
+
+- **Settings used, at a glance.** In a Run, a step's **Settings used** is now a clear card: earlier steps by name instead of a long ID, what was on and off as a checklist, paths and slugs as chips, scripts as code, and commit messages with the Run's real values filled in. What to do if something comes up has its own part.
+- **Conditions show where they lead.** Instead of “Take True… Otherwise, take False”, a Condition shows what it checks, what it expects, and the steps on each path, with the one the Run took in green.
+- **A log you can read.** A step's **Log** is now a timeline in your local time, with the start and outcome marked in color. Repeated progress, such as “3 of 9 jobs done”, folds into one line. Output from scripts and Composer stays line for line, and **Copy Log** still copies the full log.
+- **Nothing left out.** **Settings used** now includes answers you gave when a step ran, along with scripts, Condition rules, and how long a Wait lasts.
+- **Better illustrations while steps run.** Export Database streams rows into a .sql file that grows as the export goes, and Cache Flush swipes a page's old layout away to show the fresh one.
+
 ## 2.9.0 — 2026-12-14
 
 - **Clearer problems, with the next step one click away.** When a step fails, needs a decision, or warns, the card now says in plain words what happened, whether your live site is affected, and what to do, as numbered steps. Commands to run have a **Copy** button, and buttons take you straight there: **Open in Terminal**, the file with a merge conflict, the pipeline job that failed, the project's Environments or Settings tab, WP Engine's User Portal, the NitroPack dashboard, wp-admin, the pages that failed a check, Compare, File Audit, or **Set Up SSH Access…**.
