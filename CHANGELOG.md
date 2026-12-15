@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.2 — 2026-12-15
+
+- **Workflow cards fit together.** On the Workflows page, each card now moves up into the open space under the shortest column. Before, one long workflow left a large gap beside it and pushed the next card far down the page, where it was easy to miss.
+
 ## 2.10.1 — 2026-12-15
 
 - **Cleaning up the update branch works without a `develop` branch.** After an update was merged into `master`, the last step switched to `develop` before deleting the update branch, so it failed on repositories that don't have one. It now switches to `master`, the branch the update was merged into. Workflows you've already saved are fixed automatically; start a new Run to use the fix.
