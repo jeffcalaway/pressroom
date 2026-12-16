@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.11.0 — 2026-12-16
+
+- **Screenshots no longer get stuck.** When two sites took screenshots at the same time, one could wait forever on a step such as Local Before Screenshots. Sites now load independently, so several can run at once, and **Cancel** ends a workflow's or comparison's page that's still loading.
+- **Set a server's web address yourself.** A project's **Environments** tab now shows the address PressRoom uses for each server. Click the pencil to change it, or **Add Address** if it isn't known. The address you enter is used everywhere, ahead of the one in `wp-cli.yml`, and **Use the Default Address** goes back.
+- **Logins work when WP Engine redirects.** When `example.wpengine.com` sends PressRoom on to `example.wpenginepowered.com`, your saved login now works there too, in screenshots, page checks, and HTTP Check. It's never sent to another site. If a redirect leads to a different site that asks for a login, the message now says so.
+- **The Batch Board fits its window and follows along.** Long workflows scroll sideways inside the board instead of pushing the sidebar and **At a glance** out of view. Step names stay lined up with their steps, and the board moves ahead as the work does. Scroll away and it leaves you there; scroll back to the running steps and it follows again.
+- **More room on the Batch Board.** **Hide At a Glance** gives its space to the steps, and PressRoom remembers your choice. Sections are now just a small label and a faint dashed line, and they stay open.
+- **A tidier Environments tab.** File Audit's status shows only when there's something to report, and the buttons move below a server's name in a narrow window.
+
 ## 2.10.2 — 2026-12-15
 
 - **Workflow cards fit together.** On the Workflows page, each card now moves up into the open space under the shortest column. Before, one long workflow left a large gap beside it and pushed the next card far down the page, where it was easy to miss.
