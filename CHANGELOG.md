@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.12.0 — 2026-12-17
+
+- **Test what visitors do.** The new **Test Interactions** Relay plays clicks, typing, and scrolling on your site in a browser of its own, then checks that what should happen did. Click **Record** and use your site as a visitor would: open a menu, fill in a form, add something to the cart. PressRoom turns it into steps on a timeline, with a picture of each.
+- **Say what should happen.** While you record, PressRoom lists what each action changed, so you can add it to the test with a click. **Add Outcome** has about 80 more to choose from, such as text that appears, a class that's added, or a popup that shows after 30 seconds. When something doesn't happen, the timeline says why, with a screenshot.
+- **Try a test before you rely on it.** **Run Test** plays it without starting a Run. In a workflow, a Condition can take a different path depending on how the test went.
+- **Passwords and card details are never recorded.** PressRoom asks for them when the test is set up instead. Playing a test on Production always asks you first.
+- **Skip steps before they run.** Right-click any step still ahead on the Batch Board or in a Run, or click it and choose **Skip This Step**. Changed your mind? **Don't Skip** puts it back until the Run gets there. Right-click a column's heading to skip that step for every project.
+- **One server down? Skip its steps together.** When PressRoom can't connect to a server, **Skip Staging's Server Steps…** lists the steps that need it and skips them on that project or on all of them. Skipping a review never approves what comes after it.
+- **Updates that need an answer no longer look stuck.** When an update failed, or needed a license or a ZIP, a workflow could sit at 0% without saying why. It now shows as waiting for you, says what it's asking, and has a button to answer.
+- **Pick up after quitting.** If PressRoom quit while a Relay was running, you can now **Retry** or **Skip…** it, including in Runs interrupted before this version.
+- **Clearer Relay names.** Every Relay now says what it does: HTTP Check is **Check Pages**, Git Operations is **Commit and Push**, Integrity Check is **Check Visual Integrity**, Visual Review is **Review Pages**, Comparison is **Compare Environments**, File Audit is **Audit Files**, Environment Cleanup is **Clear Leftover Files**, Cache Flush is **Clear Cache**, Manual Approval is **Request Approval**, and Condition is **Check Condition**. Your workflows keep working, and searching for an old name still finds its Relay.
+- **One kind of file for sharing.** Workflows, Relay Groups, and tests are all exported as `.pressroom` files, and opening one in the wrong place tells you where it goes. **Workflows and Relay Groups exported from earlier versions can't be imported anymore.** The ones already in PressRoom aren't affected; export them again to share them or keep a copy.
+- **Celebrate a good Run.** Four Fun Relays: **Throw Confetti**, **Rain Emoji**, **Play Sound**, and **Read Message Aloud**. Click **Demo** to try one. Confetti and emoji stay off when Reduce Motion is on.
+- **A new Relay isn't an error.** Settings you haven't filled in yet are gray and marked **Required**. Red is only for something that's wrong.
+- **Three new tours.** Learn to make, import, and export a test under the **?** in the Builder.
+- **Local sites with a real-looking address work.** A name your Mac's hosts file sends only to your Mac, such as `example.local.com`, now counts as local, so its self-signed certificate is accepted.
+
 ## 2.11.0 — 2026-12-16
 
 - **Screenshots no longer get stuck.** When two sites took screenshots at the same time, one could wait forever on a step such as Local Before Screenshots. Sites now load independently, so several can run at once, and **Cancel** ends a workflow's or comparison's page that's still loading.

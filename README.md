@@ -278,15 +278,17 @@ A **workflow** is a routine you build once and run on any of your sites: check f
 <p align="center"><img src="images/workflow-builder.png" width="820" alt="The Builder: the Relay Library on the left, the Monthly Checkup workflow's four Relays in the middle, and the workflow's details on the right, with a Report variable offering Summary or Full details"></p>
 
 - **Drag Relays in** from the **Relay Library** on the left. Search it, or browse by kind:
-  - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, Cache Flush, and Sync ACF Fields.
-  - **Quality & Validation:** HTTP Check, Integrity Check, Capture Before Screenshots, Capture After Screenshots, Compare Screenshots, Visual Review, Comparison, File Audit, and Environment Cleanup.
-  - **Git & Deployment:** Check Repository, Checkout Branch, Create Branch, Merge Branch, Delete Branch, Git Operations, Wait for Pipeline, Publish Release (for the site, a theme, or a plugin), Update Composer Dependency, and Run Composer Update (on the project's composer.json, the active theme's, or a file you name).
-  - **Workflow Control:** Condition, Manual Approval, Wait, and Exit Workflow.
+  - **WordPress:** Check for Updates, Apply Updates, Export Database, Flush Permalinks, Clear Cache, Upgrade Database, and Sync ACF Fields.
+  - **Quality & Validation:** Check Pages, Test Interactions, Check Visual Integrity, Capture Before Screenshots, Capture After Screenshots, Compare Screenshots, Clean Up Screenshots, Review Pages, Compare Environments, Audit Files, and Clear Leftover Files.
+  - **Git & Deployment:** Check Repository, Check Out Branch, Create Branch, Merge Branch, Revert Merge, Delete Branch, Commit and Push, Wait for Pipeline, Publish Release (for the site, a theme, or a plugin), Roll Back Release, Update Composer Dependency, and Run Composer Update (on the project's composer.json, the active theme's, or a file you name).
+  - **Workflow Control:** Check Condition, Request Approval, Ask for Input, Wait, and Exit Workflow.
   - **Utilities:** Send Notification and Run Command. Click a Run Command's script to write it in a full-size editor with shell colors, line numbers, and indenting (Tab, ⌘[ and ⌘], ⌘/ to comment). It's dark unless you change **Script editor** in Settings.
+  - **Fun:** Throw Confetti, Rain Emoji, Play Sound, and Read Message Aloud. Click **Demo** to try one as you've set it up.
 - **Click a Relay** to set it up on the right: which environment it runs on (your local site, or a server from `wp-cli.yml`), its settings, and whether it runs on its own (**Automatic**), waits for you to start it (**Manual**), or waits for you to look at what it found (**Human Review**).
 - **Ask when it runs**, beside any setting you type or pick, leaves it out of the workflow: the Run stops at that Relay and asks you for it, so the same workflow works for a different version, package, or file each time.
 - **Conditions** split a workflow into paths, such as "Anything to update?": **Yes** goes on, **No** ends the Run.
-- **Integrity Check** guards a change against breaking the front end. It takes before screenshots, then waits while you make your change; click **Run Relay** when you're done, and it takes after screenshots and shows what changed for you to approve or reject. To make the change part of the workflow instead, click its **Make your changes** step or drop Relays onto it: they take that step's place, and the after screenshots follow on their own. The *Integrity Check* template runs one on your local site and checks the pages still load after.
+- **Test Interactions** does what a visitor would, such as opening a menu or sending a form, and checks what happens. Click **Record** and use your site; PressRoom turns it into steps on a timeline and lists what each one changed, so you can add it to what the test expects. **Add Outcome** has about 80 more to choose from. **Run Test** tries it without starting a Run, and the timeline shows what went wrong, and why. Passwords, codes, and card details are never recorded.
+- **Check Visual Integrity** guards a change against breaking the front end. It takes before screenshots, then waits while you make your change; click **Run Relay** when you're done, and it takes after screenshots and shows what changed for you to approve or reject. To make the change part of the workflow instead, click its **Make your changes** step or drop Relays onto it: they take that step's place, and the after screenshots follow on their own. The *Integrity Check* template runs one on your local site and checks the pages still load after.
 - **Select several Relays** and right-click to **Group in Section**, or **Save as Relay Group**, a reusable piece that waits in the Relay Library for any workflow. The Development, Staging, and Production groups come built in.
 - **Variables**, with nothing selected, are values you fill in each time you run it, such as the release type. A **Choice** offers a set of values to pick from, with one as the default.
 - **Each Save is a new version.** **Restore an Earlier Version** goes back, and **Revert** drops unsaved changes.
@@ -309,17 +311,18 @@ While Relays work, the header plays a short illustration of what they're doing, 
 
 **Run Details.** Click a project on the board (or in the Run Center) for its Run: each Relay down the left, and on the right what the chosen one found, the settings it used, and its log.
 
-<p align="center"><img src="images/run-details.png" width="820" alt="Run Details for Acme Marketing: Check for Updates and HTTP Check done, Approve the Report waiting for review"></p>
+<p align="center"><img src="images/run-details.png" width="820" alt="Run Details for Acme Marketing: Check for Updates and Check Pages done, Approve the Report waiting for review"></p>
 
 While a Relay runs, its card plays the same illustration, with what it's working on and for how long:
 
 <p align="center"><img src="images/run-live.png" width="820" alt="Run Details for Harbor Coffee while Check for Updates runs: the radar illustration, Scanning Harbor Coffee, and the live log"></p>
 
 - **When a Run waits for you,** the button is right there: **Review…** to approve, **Choose Updates…** to pick which updates to apply, **Run Relay** for a Manual step, or **Add Login…** when a password-protected site asks for one (the login is kept in your Keychain for next time). A notification tells you, too.
-- **When a Relay fails,** it says what happened, what already finished, and whether retrying is safe: **Retry**, **Skip**, or **Continue Anyway**.
+- **When a Relay fails,** it says what happened, what already finished, and whether retrying is safe: **Retry**, **Skip**, or **Continue Anyway**. If it couldn't connect to a server, you can skip every step that needs that server, on one project or all of them.
+- **To skip a step before it runs,** right-click it on the board or in Run Details and choose **Skip This Step**. **Don't Skip** puts it back until the Run gets there. Right-click a column's heading to skip that step for every project.
 - **Pause** and **Resume** any time. **Cancel Run…** stops it, and **Undo Changes** puts back what the Run had changed, where it can.
 
-**Share them.** Export a workflow with the round export button in the Builder's bottom-right corner, or right-click it; **File › Export All Workflows…** saves every workflow and Relay Group at once. To bring one in, click **Import…** on the Workflows page, choose **File › Import Workflows…**, or double-click the file. You see everything inside before anything is saved, and if you already have one by that name you can keep both, replace yours, or rename it. Files never include your projects, and anything that looks like a password is yours to leave out.
+**Share them.** Everything you export is a `.pressroom` file. Export a workflow with the round export button in the Builder's bottom-right corner, or right-click it; **File › Export All Workflows…** saves every workflow and Relay Group at once. To bring one in, click **Import…** on the Workflows page, choose **File › Import Workflows…**, or double-click the file. You see everything inside before anything is saved, and if you already have one by that name you can keep both, replace yours, or rename it. To share a test on its own, use **Import** and **Export** in Test Interactions' settings. Files never include your projects, and anything that looks like a password is yours to leave out. Files exported before PressRoom 2.12 can't be imported.
 
 **Pipelines.** Wait for Pipeline follows the deploy your push started, on GitLab CI or GitHub Actions. Sign in under **Settings › GitLab** or **Settings › GitHub** (PressRoom uses the GitHub CLI's sign-in if you have it, or a token that can read Actions). Public repositories work without signing in.
 
@@ -379,10 +382,10 @@ Prefer it hands-off? Turn on **Download updates automatically** in **Settings �
 ## Privacy and safety
 
 - **Everything stays on your Mac.** No account, analytics, or tracking.
-- **Scans, comparisons, file audits, and debug logs only read.** Files change only when you apply or restore updates (on your local sites), confirm a cleanup (on a server, after a backup), confirm clearing a debug log, or run a workflow whose Relays change things (such as Apply Updates, Git Operations, or Publish Release), which you choose and start yourself.
+- **Scans, comparisons, file audits, and debug logs only read.** Files change only when you apply or restore updates (on your local sites), confirm a cleanup (on a server, after a backup), confirm clearing a debug log, or run a workflow whose Relays change things (such as Apply Updates, Commit and Push, or Publish Release), which you choose and start yourself.
 - **License keys are locked with Touch ID.** Keys you save in PressRoom are sealed by your Mac's Secure Enclave and opened only with Touch ID or your password, to add one to a local site (sent to WP-CLI without appearing on any command line) or to show or copy it. Keys already on your sites are never read: license checks look only at whether a license is active.
 - **What goes online:** WordPress's own update checks (to WordPress.org and your plugins' vendors), plugin icons (you can turn these off), GitLab and GitHub (only if you sign in, read-only), your servers over SSH or SFTP (only for File Audit, debug logs, and reading another environment's updates if you turn that on), your Composer repositories (to check Composer-installed plugins and themes for updates, and to download a release's changelog), the pages you compare, and GitHub to check for new versions of PressRoom.
-- PressRoom never commits, pushes, or fetches with Git unless you click **Fetch from origin** in File Audit, or run a workflow whose Git Relays do (such as Git Operations, Merge Branch, or Publish Release).
+- PressRoom never commits, pushes, or fetches with Git unless you click **Fetch from origin** in File Audit, or run a workflow whose Git Relays do (such as Commit and Push, Merge Branch, or Publish Release).
 
 ## Troubleshooting
 
