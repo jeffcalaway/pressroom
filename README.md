@@ -26,6 +26,7 @@ Everything happens on your Mac. There's no account, no subscription, and nothing
   - [File Audit: leftover files on your servers](#file-audit-leftover-files-on-your-servers)
   - [Debug log](#debug-log)
   - [Workflows](#workflows)
+  - [Tips for trickier checks](#tips-for-trickier-checks)
   - [Activity](#activity)
   - [Notifications](#notifications)
   - [The menu bar icon](#the-menu-bar-icon)
@@ -325,6 +326,63 @@ While a Relay runs, its card plays the same illustration, with what it's working
 **Share them.** Everything you export is a `.pressroom` file. Export a workflow with the round export button in the Builder's bottom-right corner, or right-click it; **File › Export All Workflows…** saves every workflow and Relay Group at once. To bring one in, click **Import…** on the Workflows page, choose **File › Import Workflows…**, or double-click the file. You see everything inside before anything is saved, and if you already have one by that name you can keep both, replace yours, or rename it. To share a test on its own, use **Import** and **Export** in Test Interactions' settings. Files never include your projects, and anything that looks like a password is yours to leave out. Files exported before PressRoom 2.12 can't be imported.
 
 **Pipelines.** Wait for Pipeline follows the deploy your push started, on GitLab CI or GitHub Actions. Sign in under **Settings › GitLab** or **Settings › GitHub** (PressRoom uses the GitHub CLI's sign-in if you have it, or a token that can read Actions). Public repositories work without signing in.
+
+### Tips for trickier checks
+
+In **Test Interactions**, most checks are a **+** under a step, or **Add Outcome** and a click on the page. For the rest, find what you want to check below.
+
+#### Which outcome to choose
+
+| To check that… | Choose |
+| --- | --- |
+| A slider moved to the next slide | **Has a Class**. [See the example](#example-a-slider-moves-to-the-next-slide). |
+| A tab switched | **Attribute Has a Value** on the tab: `aria-selected` is `true` |
+| A menu or FAQ opened | **Opens**, or **Appears** on what opened |
+| A menu changed the page's class | **Has a Class** on `body`. [See the example](#example-a-menu-that-changes-the-pages-class). |
+| A header sticks or shrinks as you scroll | **Has a Class**, such as `is-sticky`, or **Height** |
+| A link jumped down the page | **Scrolls Into View** on the section it leads to |
+| A filter changed the list | **Changes**, or **How Many There Are** |
+| …without reloading the page | **Page Doesn't Reload** |
+| The filter shows in the address | **Address Contains**, such as `?category=news` |
+| A form was sent | **Page Shows Text** with the thank-you message, or **A Page Opens** |
+| The form was cleared | **Field Is Empty** |
+| The form really reached the site | **A Request Is Sent** |
+| A popup showed by itself | **Appears After a While** |
+| A cookie choice is remembered | **A Cookie Is Set** |
+| Nothing is tracked before cookies are accepted | **A Request Isn't Sent** |
+| Something never shows | **Doesn't Exist**, or **Page Doesn't Show Text** |
+| Nothing breaks along the way | **Nothing Breaks** |
+
+#### Choosing an element you can't click
+
+For a slide that's off screen, a closed menu, or the whole page:
+
+1. Choose the outcome in **Add Outcome**.
+2. If the page is waiting for your click, click **Cancel** in the blue bar.
+3. Under **Which element?**, click **Describe It Instead**.
+4. Set **Find it by** to **CSS**, and type the element's selector.
+
+**Finding a selector:** right-click the page near the element and choose **Inspect**. Copy a class name from the highlighted line and put a dot in front: `site-header` becomes `.site-header`. `body` means the whole page. Skip names that look random, like `css-1x2y3z`: they can change whenever the site is rebuilt.
+
+#### Example: a slider moves to the next slide
+
+1. Record a click on the slider's next arrow.
+2. In **Add Outcome**, choose **Has a Class**.
+3. [Choose the second slide](#choosing-an-element-you-cant-click) with this CSS:
+   - Slick: `.slick-slide[data-slick-index="1"]`
+   - Swiper: `.swiper-slide:nth-child(2)`
+4. Type the class: `slick-current` for Slick, `swiper-slide-active` for Swiper.
+5. Click **Add Outcome**.
+
+Slick counts slides from 0, so `1` is the second slide. For a slider that moves by itself, set **When?** to **After a While**, a little longer than it waits between slides.
+
+#### Example: a menu that changes the page's class
+
+1. Record opening the menu.
+2. In **Add Outcome**, choose **Has a Class**.
+3. [Choose the element](#choosing-an-element-you-cant-click) with the CSS `body`.
+4. Type the class the site adds when the menu opens, such as `menu-open`. With the menu open, **Inspect** shows it on the `<body>` line.
+5. Click **Add Outcome**.
 
 ### Activity
 
