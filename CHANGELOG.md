@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.12.1 — 2026-12-29
+
+- **The Batch Board stays smooth with many projects running.** With several workflows going at once, the board stuttered and could slow down your whole Mac. In our tests with seven projects, it now scrolls at 58 frames a second instead of 23 and uses far less of your processor. Run Details is lighter too.
+- **PressRoom no longer runs out of open files.** After each command, such as Git, WP-CLI, or SSH, PressRoom kept its connection to that command open for a minute or more. With enough of them, new commands couldn't start and PressRoom could quit unexpectedly. They now close as soon as the command finishes.
+- **Clearer wording in Test Interactions.** When you edit which element a step uses, **How It's Found** is now **Describe It Instead**.
+
 ## 2.12.0 — 2026-12-17
 
 - **Test what visitors do.** The new **Test Interactions** Relay plays clicks, typing, and scrolling on your site in a browser of its own, then checks that what should happen did. Click **Record** and use your site as a visitor would: open a menu, fill in a form, add something to the cart. PressRoom turns it into steps on a timeline, with a picture of each.
